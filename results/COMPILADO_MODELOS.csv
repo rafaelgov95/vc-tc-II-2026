@@ -1,0 +1,63 @@
+Model Name,Global Acc,Macro Acc,Best Class,Best Class Acc,Worst Class,Worst Class Acc,Params,Time (s)
+wideresnet_18_4_1_64_64,0.9967,0.9966,N/A,N/A,N/A,N/A,19621547,737.08
+wideresnet_18_4_1_48_48,0.9963,0.9964,N/A,N/A,N/A,N/A,19621547,729.29
+resnet9_64_64,0.9960,0.9961,N/A,N/A,N/A,N/A,4920171,498.60
+wideresnet_18_4,0.9960,0.9953,Speed limit (20km/h),1.0000,End of speed limit (80km/h),0.8933,700875,0.00
+v7_pyramid_clahe_swa,0.9960,0.9951,Speed limit (20km/h),1.0000,End of speed limit (80km/h),0.9067,5961073,0.00
+resnet9_pro_ls_008_wd_0001_lr_0011,0.9950,0.9941,Speed limit (20km/h),1.0000,Beware of ice/snow,0.9400,N/A,438.76
+bn_v9_dropout_wd,0.9931,0.9939,Speed limit (20km/h),1.0000,General caution,0.9590,N/A,0.00
+resnet14,0.9945,0.9930,Speed limit (20km/h),1.0000,Pedestrians,0.9167,700875,0.00
+wideresnet_18_4_128_128_2,0.9922,0.9929,N/A,N/A,N/A,N/A,178653483,352.68
+elite_stn_wideresnet_64,0.9935,0.9929,Speed limit (20km/h),1.0000,End of speed limit (80km/h),0.8667,178738827,1290.99
+vgg11_bn_drop,0.9931,0.9927,Speed limit (20km/h),1.0000,Bumpy road,0.9500,N/A,0.00
+bn_v3_dropout_wd,0.9930,0.9926,Speed limit (20km/h),1.0000,Bumpy road,0.9167,N/A,0.00
+wideresnet_18_2_1_64_64,0.9934,0.9926,N/A,N/A,N/A,N/A,19621547,776.02
+resnet34_mish,0.9932,0.9925,Speed limit (20km/h),1.0000,Bumpy road,0.8833,700875,0.00
+resnet34,0.9937,0.9925,Speed limit (20km/h),1.0000,Bumpy road,0.9167,700875,0.00
+modelo_btn_v3_finetune_teste_190,0.9936,0.9924,Speed limit (20km/h),1.0000,End of speed limit (80km/h),0.9000,N/A,0.00
+wideresnet_18_4_128_128_1,0.9922,0.9919,N/A,N/A,N/A,N/A,78368043,249.05
+vgg16_bn_drop_pro,0.9931,0.9918,Speed limit (20km/h),1.0000,End of speed limit (80km/h),0.9067,N/A,0.00
+vgg13_bn,0.9919,0.9915,Speed limit (20km/h),1.0000,Bumpy road,0.9500,N/A,0.00
+vgg11_bn_pro,0.9918,0.9912,Speed limit (20km/h),1.0000,Bumpy road,0.9333,N/A,0.00
+bn_v2_dropout_wd,0.9929,0.9910,Speed limit (20km/h),1.0000,Bumpy road,0.8333,N/A,0.00
+elite_resnet9_pro_max_64,0.9933,0.9908,N/A,N/A,N/A,N/A,4963691,571.44
+vgg16_bn,0.9921,0.9904,Speed limit (20km/h),1.0000,Double curve,0.9222,N/A,0.00
+elite_wideresnet_18_4_32,0.9930,0.9898,Speed limit (20km/h),1.0000,Bumpy road,0.9250,N/A,240.25
+baseline_bn_dropout_v1,0.9908,0.9897,Speed limit (20km/h),1.0000,Bumpy road,0.8750,301803,0.00
+resnet18_pro,0.9929,0.9897,N/A,N/A,N/A,N/A,11190891,425.48
+var_wideresnet_18_2,0.9919,0.9893,Speed limit (20km/h),1.0000,End of speed limit (80km/h),0.9267,N/A,137.06
+bn_v9_dropout_wd_finetune,0.9928,0.9890,Speed limit (20km/h),1.0000,End no passing veh > 3.5t,0.8000,N/A,0.00
+bn_v6_dropout_wd,0.9926,0.9887,Speed limit (20km/h),1.0000,End of no passing,0.8500,N/A,0.00
+v7_pyramid_runall,0.9909,0.9881,Speed limit (20km/h),1.0000,Bumpy road,0.7917,5961073,0.00
+bn_v7_dropout_wd,0.9892,0.9880,Speed limit (20km/h),1.0000,End no passing veh > 3.5t,0.8556,N/A,0.00
+elite_v8_pyramid_attention_64,0.9908,0.9877,Speed limit (20km/h),1.0000,Bumpy road,0.8750,5960779,519.05
+vgg11_nobn,0.9846,0.9876,Speed limit (20km/h),1.0000,General caution,0.9154,N/A,0.00
+elite_resnet9_pro_max_32,0.9902,0.9868,N/A,N/A,N/A,N/A,4963691,428.43
+modelo_btn_v3_finetune_teste_115,0.9876,0.9864,Speed limit (20km/h),1.0000,End no passing veh > 3.5t,0.9000,N/A,0.00
+elite_wideresnet_18_clahe_64,0.9895,0.9851,Speed limit (20km/h),1.0000,End of speed limit (80km/h),0.7733,178653483,1277.08
+bn_v8_dropout_wd,0.9872,0.9851,Speed limit (20km/h),1.0000,Bumpy road,0.9000,N/A,0.00
+bn_v4_dropout_wd,0.9888,0.9850,Speed limit (20km/h),1.0000,Keep left,0.8111,N/A,0.00
+elite_stn_wideresnet_32,0.9907,0.9850,Speed limit (20km/h),1.0000,Double curve,0.8667,178738827,424.90
+elite_wideresnet_18_clahe_32,0.9884,0.9829,Speed limit (20km/h),1.0000,Bumpy road,0.8667,178653483,313.30
+vgg_shallow_drop,0.9869,0.9827,Speed limit (20km/h),1.0000,Bumpy road,0.8750,N/A,0.00
+bn_v5_dropout_wd,0.9884,0.9813,Speed limit (20km/h),1.0000,Dangerous curve left,0.7667,N/A,0.00
+var_wideresnet_18_6,0.9861,0.9811,N/A,N/A,N/A,N/A,401870251,495.05
+baseline_bn_v1,0.9851,0.9803,Speed limit (30km/h),1.0000,Bumpy road,0.8417,301803,0.00
+vgg16_nobn,0.9815,0.9776,Speed limit (20km/h),1.0000,Pedestrians,0.6833,N/A,0.00
+vgg19_bn,0.9876,0.9774,Speed limit (20km/h),1.0000,Double curve,0.7111,N/A,0.00
+elite_v8_pyramid_attention_32,0.9869,0.9774,Speed limit (20km/h),1.0000,End no passing veh > 3.5t,0.7111,5960779,253.41
+baseline_bn_dropout,0.9831,0.9766,Speed limit (20km/h),1.0000,Bumpy road,0.8167,301803,0.00
+resnet_aug,0.9868,0.9762,Speed limit (20km/h),1.0000,Double curve,0.6667,700875,0.00
+bn_v2_aug_strong,0.9835,0.9760,Speed limit (20km/h),1.0000,End no passing veh > 3.5t,0.8111,N/A,0.00
+bn_v2_aug_basic,0.9829,0.9750,Speed limit (20km/h),1.0000,Double curve,0.6333,N/A,0.00
+bn_v2_weighted,0.9846,0.9740,Speed limit (20km/h),1.0000,Double curve,0.6667,N/A,0.00
+baseline_v1,0.9746,0.9739,Speed limit (20km/h),1.0000,Beware of ice/snow,0.8000,301803,0.00
+baseline,0.9784,0.9734,Speed limit (20km/h),1.0000,Bumpy road,0.8417,301803,0.00
+vgg_shallow_bn,0.9808,0.9680,Speed limit (20km/h),1.0000,Pedestrians,0.6167,N/A,0.00
+auto_baseline_v1,0.9760,0.9648,Speed limit (20km/h),1.0000,Pedestrians,0.5000,301803,392.31
+baseline_bn_v2_adam,0.9747,0.9528,No passing,1.0000,Double curve,0.6667,301803,0.00
+baseline_v2_adam,0.9589,0.9302,No passing,1.0000,Pedestrians,0.5000,301803,0.00
+baseline_bn_large_batch,0.8513,0.7849,No passing veh > 3.5t,0.9970,Beware of ice/snow,0.3533,302283,1891.21
+baseline_v2_sgd_momentum,0.8293,0.7630,Dangerous curve left,0.9833,Speed limit (20km/h),0.2333,301803,0.00
+heavy_resnet_aug,0.8089,0.7281,Roundabout mandatory,1.0000,Speed limit (20km/h),0.0000,340029611,741.06
+baseline_v2_sgd,0.3138,0.2074,No passing veh > 3.5t,0.6939,Speed limit (20km/h),0.0000,301803,0.00

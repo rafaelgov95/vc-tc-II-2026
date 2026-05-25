@@ -1,0 +1,19 @@
+{
+  "experiment": "elite_resnet9_pro_max_64",
+  "best_val_acc": 1.0,
+  "final_train_acc": 0.993993993993994,
+  "final_val_acc": 0.9992492492492493,
+  "test_accuracy": 0.9932699920823437,
+  "macro_accuracy": 0.9908237362663552,
+  "best_class": [
+    0,
+    "Speed limit (20km/h)",
+    1.0
+  ],
+  "worst_class": [
+    22,
+    "Bumpy road",
+    0.85
+  ],
+  "epochs_trained": 45
+}

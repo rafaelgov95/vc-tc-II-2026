@@ -1,0 +1,27 @@
+{
+  "exp_name": "baseline_bn_large_batch",
+  "global_accuracy": 0.8513064133016627,
+  "macro_accuracy": 0.7849416202267568,
+  "best_class": {
+    "name": "No passing veh > 3.5t",
+    "score": 0.996969696969697
+  },
+  "worst_class": {
+    "name": "Beware of ice/snow",
+    "score": 0.35333333333333333
+  },
+  "time_seconds": 1891.2103369235992,
+  "parameters": {
+    "model_name": "baseline_bn",
+    "params_count": 302283,
+    "img_size": 32,
+    "batch_size": 31367,
+    "epochs": 1000,
+    "lr": 0.01,
+    "optimizer": "adam",
+    "weight_decay": 0.0,
+    "scheduler": "plateau",
+    "label_smoothing": 0.0,
+    "patience": 15
+  }
+}

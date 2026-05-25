@@ -1,0 +1,27 @@
+{
+  "exp_name": "heavy_resnet_aug",
+  "global_accuracy": 0.8089469517022961,
+  "macro_accuracy": 0.7281142019797227,
+  "best_class": {
+    "name": "Roundabout mandatory",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 0.0
+  },
+  "time_seconds": 741.0577754974365,
+  "parameters": {
+    "model_name": "heavy_resnet",
+    "params_count": 340029611,
+    "img_size": 32,
+    "batch_size": 3072,
+    "epochs": 1000,
+    "lr": 0.002,
+    "optimizer": "adam",
+    "weight_decay": 0.0001,
+    "scheduler": "cosine_warm",
+    "label_smoothing": 0.1,
+    "patience": 15
+  }
+}

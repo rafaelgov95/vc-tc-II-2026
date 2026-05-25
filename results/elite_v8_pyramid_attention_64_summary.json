@@ -1,0 +1,19 @@
+{
+  "experiment": "elite_v8_pyramid_attention_64",
+  "best_val_acc": 0.9996246246246246,
+  "final_train_acc": 0.9914602102102102,
+  "final_val_acc": 0.9983108108108109,
+  "test_accuracy": 0.9908155186064925,
+  "macro_accuracy": 0.9877460685215992,
+  "best_class": [
+    0,
+    "Speed limit (20km/h)",
+    1.0
+  ],
+  "worst_class": [
+    22,
+    "Bumpy road",
+    0.875
+  ],
+  "epochs_trained": 40
+}

@@ -1,0 +1,27 @@
+{
+  "exp_name": "elite_v8_pyramid_attention_32",
+  "global_accuracy": 0.9868566904196358,
+  "macro_accuracy": 0.9773934572524056,
+  "best_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "End no passing veh > 3.5t",
+    "score": 0.7111111111111111
+  },
+  "time_seconds": 253.40667963027954,
+  "parameters": {
+    "model_name": "v8_pyramid_attention",
+    "params_count": 5960779,
+    "img_size": 32,
+    "batch_size": 128,
+    "epochs": 1000,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "weight_decay": 0.0001,
+    "scheduler": "cosine_warm",
+    "label_smoothing": 0.1,
+    "patience": 15
+  }
+}

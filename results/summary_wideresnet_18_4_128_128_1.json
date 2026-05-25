@@ -1,0 +1,29 @@
+{
+  "exp_name": "wideresnet_18_4_128_128_1",
+  "global_accuracy": 0.9921615201900238,
+  "macro_accuracy": 0.9918930582206618,
+  "best_class": [
+    0,
+    "Speed limit (20km/h)",
+    1.0
+  ],
+  "worst_class": [
+    22,
+    "Bumpy road",
+    0.925
+  ],
+  "time_seconds": 249.04695987701416,
+  "parameters": {
+    "model_name": "wideresnet_18_4_128_128_1",
+    "params_count": 78368043,
+    "img_size": 48,
+    "batch_size": 128,
+    "epochs": 1000,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "weight_decay": 0.0001,
+    "scheduler": "cosine_warm",
+    "label_smoothing": 0.1,
+    "patience": 15
+  }
+}

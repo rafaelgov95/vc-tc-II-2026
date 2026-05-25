@@ -1,0 +1,19 @@
+{
+  "experiment": "wideresnet_18_4_1_64_64",
+  "best_val_acc": 1.0,
+  "final_train_acc": 0.9937124624624625,
+  "final_val_acc": 0.9998123123123123,
+  "test_accuracy": 0.9966745843230403,
+  "macro_accuracy": 0.9966253745692571,
+  "best_class": [
+    0,
+    "Speed limit (20km/h)",
+    1.0
+  ],
+  "worst_class": [
+    8,
+    "Speed limit (120km/h)",
+    0.9711111111111111
+  ],
+  "epochs_trained": 45
+}

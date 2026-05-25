@@ -1,0 +1,1516 @@
+{
+  "baseline_v2_sgd_momentum": {
+    "global_accuracy": 0.8292953285827395,
+    "macro_accuracy": 0.7629748875623495,
+    "best_class": {
+      "name": "Dangerous curve left",
+      "score": 0.9833333333333333
+    },
+    "worst_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 0.23333333333333334
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "baseline",
+      "params_count": 301803,
+      "lr": 0.01,
+      "optimizer": "sgd",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "bn_v2_aug_strong": {
+    "global_accuracy": 0.9835312747426762,
+    "macro_accuracy": 0.9760443073385437,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "End no passing veh > 3.5t",
+      "score": 0.8111111111111111
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "baseline_v1": {
+    "global_accuracy": 0.97458432304038,
+    "macro_accuracy": 0.9738703556769784,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Beware of ice/snow",
+      "score": 0.8
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "baseline",
+      "params_count": 301803,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "modelo_btn_v3_finetune_teste_115": {
+    "global_accuracy": 0.98756927949327,
+    "macro_accuracy": 0.9863565807390378,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "End no passing veh > 3.5t",
+      "score": 0.9
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 150,
+      "weight_decay": 0.0
+    }
+  },
+  "vgg16_bn": {
+    "global_accuracy": 0.9920823436262867,
+    "macro_accuracy": 0.9903643987177859,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Double curve",
+      "score": 0.9222222222222223
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "vgg_shallow_drop": {
+    "global_accuracy": 0.9869358669833729,
+    "macro_accuracy": 0.9827473567888128,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.875
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "bn_v9_dropout_wd_finetune": {
+    "global_accuracy": 0.9927949326999208,
+    "macro_accuracy": 0.9889503434063596,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "End no passing veh > 3.5t",
+      "score": 0.8
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 150,
+      "weight_decay": 0.0001
+    }
+  },
+  "heavy_resnet_aug": {
+    "global_accuracy": 0.8089469517022961,
+    "macro_accuracy": 0.7281142019797227,
+    "best_class": {
+      "name": "Roundabout mandatory",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 0.0
+    },
+    "time_seconds": 741.0577754974365,
+    "parameters": {
+      "model_name": "heavy_resnet",
+      "params_count": 340029611,
+      "img_size": 32,
+      "batch_size": 3072,
+      "epochs": 1000,
+      "lr": 0.002,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "auto_baseline_v1": {
+    "global_accuracy": 0.9760095011876485,
+    "macro_accuracy": 0.9647912494388732,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Pedestrians",
+      "score": 0.5
+    },
+    "time_seconds": 392.3106298446655,
+    "parameters": {
+      "model_name": "baseline_v1",
+      "params_count": 301803,
+      "img_size": 32,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "wideresnet_18_4": {
+    "global_accuracy": 0.9960411718131433,
+    "macro_accuracy": 0.9952977605381549,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "End of speed limit (80km/h)",
+      "score": 0.8933333333333333
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "resnet",
+      "params_count": 700875,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "vgg11_bn_pro": {
+    "global_accuracy": 0.9918448139350752,
+    "macro_accuracy": 0.991205004672143,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.9333333333333333
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 64,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "wideresnet_18_4_128_128_1": {
+    "global_accuracy": 0.9921615201900238,
+    "macro_accuracy": 0.9918930582206618,
+    "best_class": [
+      0,
+      "Speed limit (20km/h)",
+      1.0
+    ],
+    "worst_class": [
+      22,
+      "Bumpy road",
+      0.925
+    ],
+    "time_seconds": 249.04695987701416,
+    "parameters": {
+      "model_name": "wideresnet_18_4_128_128_1",
+      "params_count": 78368043,
+      "img_size": 48,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "bn_v6_dropout_wd": {
+    "global_accuracy": 0.9926365795724466,
+    "macro_accuracy": 0.9887412546540454,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "End of no passing",
+      "score": 0.85
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0001
+    }
+  },
+  "bn_v3_dropout_wd": {
+    "global_accuracy": 0.9930324623911322,
+    "macro_accuracy": 0.9926473756367589,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.9166666666666666
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0001
+    }
+  },
+  "vgg16_nobn": {
+    "global_accuracy": 0.9814726840855107,
+    "macro_accuracy": 0.9776455200044682,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Pedestrians",
+      "score": 0.6833333333333333
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "vgg13_bn": {
+    "global_accuracy": 0.9919239904988123,
+    "macro_accuracy": 0.991547958398565,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.95
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "elite_resnet9_pro_max_32": {
+    "global_accuracy": 0.9901821060965954,
+    "macro_accuracy": 0.9867955847189922,
+    "best_class": [
+      0,
+      "Speed limit (20km/h)",
+      1.0
+    ],
+    "worst_class": [
+      6,
+      "End of speed limit (80km/h)",
+      0.88
+    ],
+    "time_seconds": 428.43418073654175,
+    "parameters": {
+      "model_name": "resnet9_pro_max",
+      "params_count": 4963691,
+      "img_size": 32,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "vgg16_bn_drop_pro": {
+    "global_accuracy": 0.9931116389548693,
+    "macro_accuracy": 0.9917681009306387,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "End of speed limit (80km/h)",
+      "score": 0.9066666666666666
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 64,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "resnet9_64_64": {
+    "global_accuracy": 0.9959619952494062,
+    "macro_accuracy": 0.9961321419096949,
+    "best_class": [
+      0,
+      "Speed limit (20km/h)",
+      1.0
+    ],
+    "worst_class": [
+      8,
+      "Speed limit (120km/h)",
+      0.9733333333333334
+    ],
+    "time_seconds": 498.59999680519104,
+    "parameters": {
+      "model_name": "resnet9_64_64",
+      "params_count": 4920171,
+      "img_size": 64,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "var_wideresnet_18_2": {
+    "global_accuracy": 0.9919239904988123,
+    "macro_accuracy": 0.9892718791245078,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "End of speed limit (80km/h)",
+      "score": 0.9266666666666666
+    },
+    "time_seconds": 137.0647943019867,
+    "parameters": {
+      "model_name": "wideresnet_18_2",
+      "params_count": "N/A",
+      "img_size": 32,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "bn_v9_dropout_wd": {
+    "global_accuracy": 0.9931116389548693,
+    "macro_accuracy": 0.9939237636965139,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "General caution",
+      "score": 0.958974358974359
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0001
+    }
+  },
+  "bn_v4_dropout_wd": {
+    "global_accuracy": 0.9888361045130641,
+    "macro_accuracy": 0.9850445291423552,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Keep left",
+      "score": 0.8111111111111111
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0001
+    }
+  },
+  "bn_v2_weighted": {
+    "global_accuracy": 0.9846397466349961,
+    "macro_accuracy": 0.9739888001280822,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Double curve",
+      "score": 0.6666666666666666
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "wideresnet_18_2_1_64_64": {
+    "global_accuracy": 0.9934283452098179,
+    "macro_accuracy": 0.9926128812205658,
+    "best_class": [
+      0,
+      "Speed limit (20km/h)",
+      1.0
+    ],
+    "worst_class": [
+      22,
+      "Bumpy road",
+      0.9
+    ],
+    "time_seconds": 776.0182547569275,
+    "parameters": {
+      "model_name": "wideresnet_18_2_1_64_64",
+      "params_count": 19621547,
+      "img_size": 64,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "resnet34_mish": {
+    "global_accuracy": 0.9931908155186064,
+    "macro_accuracy": 0.9925095502464056,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.8833333333333333
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "resnet",
+      "params_count": 700875,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "baseline_bn_v1": {
+    "global_accuracy": 0.9851148060174189,
+    "macro_accuracy": 0.9803469779948546,
+    "best_class": {
+      "name": "Speed limit (30km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.8416666666666667
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "baseline",
+      "params_count": 301803,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "vgg11_bn_drop": {
+    "global_accuracy": 0.9931116389548693,
+    "macro_accuracy": 0.9926987919394391,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.95
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "wideresnet_18_4_1_64_64": {
+    "global_accuracy": 0.9966745843230403,
+    "macro_accuracy": 0.9966253745692571,
+    "best_class": [
+      0,
+      "Speed limit (20km/h)",
+      1.0
+    ],
+    "worst_class": [
+      8,
+      "Speed limit (120km/h)",
+      0.9711111111111111
+    ],
+    "time_seconds": 737.084657907486,
+    "parameters": {
+      "model_name": "wideresnet_18_4_1_64_64",
+      "params_count": 19621547,
+      "img_size": 64,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "elite_wideresnet_18_clahe_64": {
+    "global_accuracy": 0.9894695170229612,
+    "macro_accuracy": 0.9851166846672407,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "End of speed limit (80km/h)",
+      "score": 0.7733333333333333
+    },
+    "time_seconds": 1277.0788941383362,
+    "parameters": {
+      "model_name": "wideresnet_18_clahe",
+      "params_count": 178653483,
+      "img_size": 64,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "elite_resnet9_pro_max_64": {
+    "global_accuracy": 0.9932699920823437,
+    "macro_accuracy": 0.9908237362663552,
+    "best_class": [
+      0,
+      "Speed limit (20km/h)",
+      1.0
+    ],
+    "worst_class": [
+      22,
+      "Bumpy road",
+      0.85
+    ],
+    "time_seconds": 571.4436893463135,
+    "parameters": {
+      "model_name": "resnet9_pro_max",
+      "params_count": 4963691,
+      "img_size": 64,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "baseline_bn_dropout": {
+    "global_accuracy": 0.9831353919239905,
+    "macro_accuracy": 0.9766218544684167,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.8166666666666667
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "baseline",
+      "params_count": 301803,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "elite_wideresnet_18_4_32": {
+    "global_accuracy": 0.9930324623911322,
+    "macro_accuracy": 0.9898252785861479,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.925
+    },
+    "time_seconds": 240.24699306488037,
+    "parameters": {
+      "model_name": "wideresnet_18_4",
+      "params_count": "N/A",
+      "img_size": 32,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "resnet18_pro": {
+    "global_accuracy": 0.9928741092636579,
+    "macro_accuracy": 0.9896666236901323,
+    "best_class": [
+      0,
+      "Speed limit (20km/h)",
+      1.0
+    ],
+    "worst_class": [
+      22,
+      "Bumpy road",
+      0.825
+    ],
+    "time_seconds": 425.47958040237427,
+    "parameters": {
+      "model_name": "resnet18",
+      "params_count": 11190891,
+      "img_size": 64,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "vgg_shallow_bn": {
+    "global_accuracy": 0.9808392715756136,
+    "macro_accuracy": 0.9679886222267416,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Pedestrians",
+      "score": 0.6166666666666667
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "wideresnet_18_4_128_128_2": {
+    "global_accuracy": 0.9922406967537609,
+    "macro_accuracy": 0.9929108911255018,
+    "best_class": [
+      0,
+      "Speed limit (20km/h)",
+      1.0
+    ],
+    "worst_class": [
+      30,
+      "Beware of ice/snow",
+      0.9466666666666667
+    ],
+    "time_seconds": 352.6796727180481,
+    "parameters": {
+      "model_name": "wideresnet_18_4_128_128_2",
+      "params_count": 178653483,
+      "img_size": 48,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "baseline_v2_sgd": {
+    "global_accuracy": 0.3137767220902613,
+    "macro_accuracy": 0.20741746106382097,
+    "best_class": {
+      "name": "No passing veh > 3.5t",
+      "score": 0.693939393939394
+    },
+    "worst_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 0.0
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "baseline",
+      "params_count": 301803,
+      "lr": 0.01,
+      "optimizer": "sgd",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "elite_v8_pyramid_attention_32": {
+    "global_accuracy": 0.9868566904196358,
+    "macro_accuracy": 0.9773934572524056,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "End no passing veh > 3.5t",
+      "score": 0.7111111111111111
+    },
+    "time_seconds": 253.40667963027954,
+    "parameters": {
+      "model_name": "v8_pyramid_attention",
+      "params_count": 5960779,
+      "img_size": 32,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "resnet_aug": {
+    "global_accuracy": 0.9867775138558986,
+    "macro_accuracy": 0.9761717735602974,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Double curve",
+      "score": 0.6666666666666666
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "resnet",
+      "params_count": 700875,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "elite_stn_wideresnet_64": {
+    "global_accuracy": 0.9935075217735551,
+    "macro_accuracy": 0.9928569578008404,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "End of speed limit (80km/h)",
+      "score": 0.8666666666666667
+    },
+    "time_seconds": 1290.9936668872833,
+    "parameters": {
+      "model_name": "stn_wideresnet",
+      "params_count": 178738827,
+      "img_size": 64,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "bn_v8_dropout_wd": {
+    "global_accuracy": 0.9871733966745844,
+    "macro_accuracy": 0.9850723092677086,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.9
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0001
+    }
+  },
+  "bn_v2_dropout_wd": {
+    "global_accuracy": 0.9928741092636579,
+    "macro_accuracy": 0.9909864004007077,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.8333333333333334
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0001
+    }
+  },
+  "baseline_bn_dropout_v1": {
+    "global_accuracy": 0.9908155186064925,
+    "macro_accuracy": 0.9897365648900027,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.875
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "baseline",
+      "params_count": 301803,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "baseline_bn_v2_adam": {
+    "global_accuracy": 0.9747426761678543,
+    "macro_accuracy": 0.9528380977334465,
+    "best_class": {
+      "name": "No passing",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Double curve",
+      "score": 0.6666666666666666
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "baseline",
+      "params_count": 301803,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "bn_v5_dropout_wd": {
+    "global_accuracy": 0.9884402216943785,
+    "macro_accuracy": 0.981289467123896,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Dangerous curve left",
+      "score": 0.7666666666666667
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0001
+    }
+  },
+  "elite_wideresnet_18_clahe_32": {
+    "global_accuracy": 0.9884402216943785,
+    "macro_accuracy": 0.9828746523296575,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.8666666666666667
+    },
+    "time_seconds": 313.302451133728,
+    "parameters": {
+      "model_name": "wideresnet_18_clahe",
+      "params_count": 178653483,
+      "img_size": 32,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "var_wideresnet_18_6": {
+    "global_accuracy": 0.9860649247822645,
+    "macro_accuracy": 0.9810711994910682,
+    "best_class": [
+      0,
+      "Speed limit (20km/h)",
+      1.0
+    ],
+    "worst_class": [
+      42,
+      "End no passing veh > 3.5t",
+      0.8777777777777778
+    ],
+    "time_seconds": 495.0543167591095,
+    "parameters": {
+      "model_name": "wideresnet_18_6",
+      "params_count": 401870251,
+      "img_size": 32,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "resnet9_pro_ls_008_wd_0001_lr_0011": {
+    "global_accuracy": 0.9950118764845606,
+    "macro_accuracy": 0.9941229968772941,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Beware of ice/snow",
+      "score": 0.94
+    },
+    "time_seconds": 438.7559440135956,
+    "parameters": {
+      "model_name": "resnet9",
+      "params_count": "N/A",
+      "img_size": 64,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.08,
+      "patience": 15
+    }
+  },
+  "vgg19_bn": {
+    "global_accuracy": 0.98756927949327,
+    "macro_accuracy": 0.977415778815425,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Double curve",
+      "score": 0.7111111111111111
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "modelo_btn_v3_finetune_teste_190": {
+    "global_accuracy": 0.9935866983372922,
+    "macro_accuracy": 0.9924364885199061,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "End of speed limit (80km/h)",
+      "score": 0.9
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 150,
+      "weight_decay": 0.0
+    }
+  },
+  "v7_pyramid_clahe_swa": {
+    "global_accuracy": 0.9960411718131433,
+    "macro_accuracy": 0.99509953003406,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "End of speed limit (80km/h)",
+      "score": 0.9066666666666666
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 64,
+      "batch_size": 512,
+      "model_name": "v7_pyramid_clahe",
+      "params_count": 5961073,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "baseline_bn_large_batch": {
+    "global_accuracy": 0.8513064133016627,
+    "macro_accuracy": 0.7849416202267568,
+    "best_class": {
+      "name": "No passing veh > 3.5t",
+      "score": 0.996969696969697
+    },
+    "worst_class": {
+      "name": "Beware of ice/snow",
+      "score": 0.35333333333333333
+    },
+    "time_seconds": 1891.2103369235992,
+    "parameters": {
+      "model_name": "baseline_bn",
+      "params_count": 302283,
+      "img_size": 32,
+      "batch_size": 31367,
+      "epochs": 1000,
+      "lr": 0.01,
+      "optimizer": "adam",
+      "weight_decay": 0.0,
+      "scheduler": "plateau",
+      "label_smoothing": 0.0,
+      "patience": 15
+    }
+  },
+  "baseline": {
+    "global_accuracy": 0.9783847980997624,
+    "macro_accuracy": 0.9734376346512342,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.8416666666666667
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "baseline",
+      "params_count": 301803,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "wideresnet_18_4_1_48_48": {
+    "global_accuracy": 0.9962787015043547,
+    "macro_accuracy": 0.9964332703771531,
+    "best_class": [
+      0,
+      "Speed limit (20km/h)",
+      1.0
+    ],
+    "worst_class": [
+      37,
+      "Go straight or left",
+      0.9833333333333333
+    ],
+    "time_seconds": 729.2871043682098,
+    "parameters": {
+      "model_name": "wideresnet_18_4_1_48_48",
+      "params_count": 19621547,
+      "img_size": 64,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "baseline_v2_adam": {
+    "global_accuracy": 0.9589073634204276,
+    "macro_accuracy": 0.9302409353276389,
+    "best_class": {
+      "name": "No passing",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Pedestrians",
+      "score": 0.5
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "baseline",
+      "params_count": 301803,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "vgg11_nobn": {
+    "global_accuracy": 0.9846397466349961,
+    "macro_accuracy": 0.9875551998838147,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "General caution",
+      "score": 0.9153846153846154
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "resnet14": {
+    "global_accuracy": 0.9944576405384006,
+    "macro_accuracy": 0.9929924840915741,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Pedestrians",
+      "score": 0.9166666666666666
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "resnet",
+      "params_count": 700875,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "elite_stn_wideresnet_32": {
+    "global_accuracy": 0.9907363420427553,
+    "macro_accuracy": 0.9849672189025073,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Double curve",
+      "score": 0.8666666666666667
+    },
+    "time_seconds": 424.90238976478577,
+    "parameters": {
+      "model_name": "stn_wideresnet",
+      "params_count": 178738827,
+      "img_size": 32,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "bn_v2_aug_basic": {
+    "global_accuracy": 0.9828978622327791,
+    "macro_accuracy": 0.9749503746917803,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Double curve",
+      "score": 0.6333333333333333
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "v7_pyramid_runall": {
+    "global_accuracy": 0.9908946951702297,
+    "macro_accuracy": 0.9881399656872356,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.7916666666666666
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 64,
+      "batch_size": 128,
+      "model_name": "v7_pyramid",
+      "params_count": 5961073,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "elite_v8_pyramid_attention_64": {
+    "global_accuracy": 0.9908155186064925,
+    "macro_accuracy": 0.9877460685215992,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.875
+    },
+    "time_seconds": 519.0464296340942,
+    "parameters": {
+      "model_name": "v8_pyramid_attention",
+      "params_count": 5960779,
+      "img_size": 64,
+      "batch_size": 128,
+      "epochs": 1000,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_warm",
+      "label_smoothing": 0.1,
+      "patience": 15
+    }
+  },
+  "resnet34": {
+    "global_accuracy": 0.9936658749010293,
+    "macro_accuracy": 0.9925005403632805,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "Bumpy road",
+      "score": 0.9166666666666666
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "resnet",
+      "params_count": 700875,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0
+    }
+  },
+  "bn_v7_dropout_wd": {
+    "global_accuracy": 0.9891528107680126,
+    "macro_accuracy": 0.98801251382217,
+    "best_class": {
+      "name": "Speed limit (20km/h)",
+      "score": 1.0
+    },
+    "worst_class": {
+      "name": "End no passing veh > 3.5t",
+      "score": 0.8555555555555555
+    },
+    "time_seconds": 0.0,
+    "parameters": {
+      "img_size": 32,
+      "batch_size": 128,
+      "model_name": "N/A",
+      "params_count": "N/A",
+      "lr": 0.001,
+      "optimizer": "adam",
+      "epochs": 40,
+      "weight_decay": 0.0001
+    }
+  },
+  "_best_model": "wideresnet_18_4_1_64_64",
+  "_total_time_seconds": 358.21460247039795
+}

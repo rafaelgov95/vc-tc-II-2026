@@ -1,0 +1,29 @@
+{
+  "exp_name": "elite_resnet9_pro_max_64",
+  "global_accuracy": 0.9932699920823437,
+  "macro_accuracy": 0.9908237362663552,
+  "best_class": [
+    0,
+    "Speed limit (20km/h)",
+    1.0
+  ],
+  "worst_class": [
+    22,
+    "Bumpy road",
+    0.85
+  ],
+  "time_seconds": 571.4436893463135,
+  "parameters": {
+    "model_name": "resnet9_pro_max",
+    "params_count": 4963691,
+    "img_size": 64,
+    "batch_size": 128,
+    "epochs": 1000,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "weight_decay": 0.0001,
+    "scheduler": "cosine_warm",
+    "label_smoothing": 0.1,
+    "patience": 15
+  }
+}

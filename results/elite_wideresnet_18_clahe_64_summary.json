@@ -1,0 +1,19 @@
+{
+  "experiment": "elite_wideresnet_18_clahe_64",
+  "best_val_acc": 1.0,
+  "final_train_acc": 0.9907094594594594,
+  "final_val_acc": 0.9981231231231231,
+  "test_accuracy": 0.9894695170229612,
+  "macro_accuracy": 0.9851166846672407,
+  "best_class": [
+    0,
+    "Speed limit (20km/h)",
+    1.0
+  ],
+  "worst_class": [
+    6,
+    "End of speed limit (80km/h)",
+    0.7733333333333333
+  ],
+  "epochs_trained": 39
+}

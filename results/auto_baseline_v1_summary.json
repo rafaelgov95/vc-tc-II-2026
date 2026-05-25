@@ -1,0 +1,19 @@
+{
+  "experiment": "auto_baseline_v1",
+  "best_val_acc": 0.9996246246246246,
+  "final_train_acc": 0.9948385885885885,
+  "final_val_acc": 0.9986861861861862,
+  "test_accuracy": 0.9760095011876485,
+  "macro_accuracy": 0.9647912494388732,
+  "best_class": [
+    0,
+    "Speed limit (20km/h)",
+    1.0
+  ],
+  "worst_class": [
+    27,
+    "Pedestrians",
+    0.5
+  ],
+  "epochs_trained": 74
+}

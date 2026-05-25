@@ -1,0 +1,19 @@
+{
+  "experiment": "resnet9_pro_ls_008_wd_0001_lr_0011",
+  "best_val_acc": 1.0,
+  "final_train_acc": 0.9938532282282282,
+  "final_val_acc": 1.0,
+  "test_accuracy": 0.9950118764845606,
+  "macro_accuracy": 0.9941229968772941,
+  "best_class": [
+    0,
+    "Speed limit (20km/h)",
+    1.0
+  ],
+  "worst_class": [
+    30,
+    "Beware of ice/snow",
+    0.94
+  ],
+  "epochs_trained": 41
+}

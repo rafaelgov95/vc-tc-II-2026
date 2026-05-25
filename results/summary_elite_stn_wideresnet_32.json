@@ -1,0 +1,27 @@
+{
+  "exp_name": "elite_stn_wideresnet_32",
+  "global_accuracy": 0.9907363420427553,
+  "macro_accuracy": 0.9849672189025073,
+  "best_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "Double curve",
+    "score": 0.8666666666666667
+  },
+  "time_seconds": 424.90238976478577,
+  "parameters": {
+    "model_name": "stn_wideresnet",
+    "params_count": 178738827,
+    "img_size": 32,
+    "batch_size": 128,
+    "epochs": 1000,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "weight_decay": 0.0001,
+    "scheduler": "cosine_warm",
+    "label_smoothing": 0.1,
+    "patience": 15
+  }
+}

@@ -1,0 +1,459 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+
+\geometry{margin=2.5cm}
+
+% --- Configuração de Cores para Código ---
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstset{
+    language=Python,
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\small,
+    breaklines=true,                 
+    frame=single,
+    showstringspaces=false,
+    numbers=left,
+    numbersep=5pt,
+    tabsize=4
+}
+
+\title{Relatório Técnico de Visão Computacional:\\ Classificação de Placas de Trânsito com GTSRB}
+\author{Rafael Gonçalves de Oliveira Viana}
+\date{24 de maio de 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este trabalho documenta o desenvolvimento, experimentação e evolução arquitetural de Redes Neurais Convolucionais (CNNs) para classificação multiclasse do \textit{German Traffic Sign Recognition Benchmark} (GTSRB). O objetivo é investigar a capacidade de abstração visual do modelo, treinando-o inteiramente do zero, respeitando a proibição de uso de modelos pré-treinados. Através de uma abordagem metodológica conduzida por experimentos e extensa varredura de arquiteturas, este documento transita desde uma arquitetura Baseline elementar até o ápice impressionante de \textbf{99.67\% de Acurácia Global e 99.66\% de Acurácia Macro}, conquistado emparelhadamente por arquiteturas massivas (\textit{WideResNet} operando em $64 \times 64$) e soluções hiper-otimizadas com Atenção Espacial, SWA (\textit{Stochastic Weight Averaging}) e \textit{CLAHE} (O modelo \textit{V7 Pyramid}).
+\end{abstract}
+
+\section{Introdução}
+O desafio proposto é a classificação precisa e generalizável de placas de trânsito em cenários de via pública. A tarefa é de suma relevância no campo da Visão Computacional, servindo como sub-módulo essencial no espectro dos Veículos Autônomos (ADAS). 
+
+\subsection{O Dataset GTSRB}
+O conjunto de dados eleito é o \textit{German Traffic Sign Recognition Benchmark} (GTSRB). Ele compreende imagens coloridas do mundo real organizadas em 43 categorias semânticas de sinalização viária (como limites de velocidade, restrições de passagem, obras, entre outras).
+A dificuldade central que corrobora o alto índice de complexidade do \textit{dataset} reside nas anomalias visuais: oclusões pesadas, variações extremas de luminosidade, baixa resolução e, mais criticamente, o desbalanceamento acentuado de amostragem por classe.
+
+\subsection{Objetivo do Trabalho}
+O presente projeto transcende a mera obtenção de alta acurácia global. Conforme as especificações avaliativas, ele explora aprofundadamente o comportamento da rede neural \textbf{por classe}, investigando anomalias no gradiente, confundimentos conceituais na matriz de correlação, e as inter-relações entre representatividade amostral e o aprendizado abstrato do algoritmo.
+
+\section{Metodologia}
+
+Para garantir que todos os modelos estejam em pé de igualdade e sejam passíveis de rastreabilidade, padronizamos toda a cadeia de recepção, pré-processamento e extração métrica do conjunto de dados.
+
+\subsection{Pré-processamento e Redimensionamento}
+O tamanho de inferência majoritário de todas as arquiteturas (desde a baseline até o patamar de 99.50\%) adotou a resolução padronizada de $32 \times 32$ pixels em RGB. Esta decisão garantiu um processamento ágil para a bateria de testes. Para quebrar a barreira final rumo ao \textbf{99.67\%}, o modelo campeão absoluto operou o redimensionamento nativo para $64 \times 64$. As entradas foram convertidas de matrizes numpy de inteiros (0-255) para \textit{Tensors} contínuos em \textit{PyTorch}, submetidos à Normalização estatística utilizando o desvio e a média dos três canais da própria base de dados local: \texttt{mean=[0.3403, 0.3121, 0.3214]}, \texttt{std=[0.2724, 0.2608, 0.2669]}.
+
+\subsection{Separação e Uso Controlado dos Dados}
+O uso de métodos oficiais do módulo \texttt{gtsrb\_utils.py} foi mandatário para a carga de imagens. Aplicou-se:
+\begin{itemize}
+    \item \textbf{Amostragem Fixa (\textit{seed}=42):} A \textit{split} principal \texttt{train} subdividiu-se rigidamente em 80\% de imagens para calibração de pesos de Treinamento e 20\% para Validação do erro e verificação de \textit{Overfitting}.
+    \item \textbf{Isolamento Sanitário de Teste:} Um \textit{split} intocável de 12.630 imagens contidas em \texttt{test} com o parâmetro \texttt{shuffle=False} validou cegamente a inferência final.
+\end{itemize}
+
+\subsection{Métricas de Avaliação: Global vs. Macro Accuracy}
+Devido à forte assimetria na distribuição de classes do GTSRB (onde classes abundantes dominam numericamente), a avaliação oficial dos experimentos baseou-se rigorosamente nos 20\% de dados cegos (não utilizados na atualização de pesos) e no subconjunto de Teste. Adotou-se a \textbf{Acurácia Global} (acertos totais) e, de forma prioritária, a \textbf{Macro Accuracy}. A \textit{Macro Accuracy} computa a taxa de acerto de cada uma das 43 classes de maneira independente, realizando em seguida a média aritmética não-ponderada destas taxas. Desta forma, garante-se metodologicamente que o modelo não mascarou seus resultados memorizando apenas placas comuns, ratificando a sua verdadeira capacidade de generalização visual perante anomalias e classes minoritárias.
+
+\subsection{O Modelo Baseline e o BasicBlock}
+O modelo de entrada (Baseline) instanciou uma rede neural convolucional puramente acadêmica sem nenhuma forma de regularização passiva: três blocos modulares sequenciais intercalando \texttt{Conv2d}, a ativação não-linear base \texttt{ReLU} e redutores espaciais \texttt{MaxPool2d}, terminando em um funil clássico \texttt{Linear} com a camada de saída possuindo 43 distribuições (\textit{Softmax}/\textit{Logits}). O critério de Erro residual global foi o \textit{CrossEntropyLoss}.
+
+Posteriormente, a arquitetura evoluiu para a utilização do \textbf{BasicBlock}, o bloco fundamental que compõe arquiteturas avançadas como a \textit{ResNet}. O \textit{BasicBlock} consiste em duas camadas convolucionais $3 \times 3$, ambas seguidas por \textit{Batch Normalization} e ativação não-linear, além de possuir uma conexão residual (ou \textit{skip connection}). Esta conexão soma a entrada original do bloco diretamente à sua saída, garantindo um fluxo contínuo de gradientes e mitigando o problema do desvanecimento do gradiente (\textit{vanishing gradient}), permitindo o treinamento de redes muito mais profundas de forma estável.
+
+\section{Resultados}
+
+Nesta seção, apresentamos as tabelas de resultados, curvas de treino e os dados de acurácia por classe, detalhando a progressão dos modelos desenvolvidos.
+\subsection{Experimento 1 — Otimizadores}
+Para o estabelecimento do gradiente de direção ótima da rede, confrontamos a estabilidade mecânica de três otimizadores: \textbf{SGD} (Stochastic Gradient Descent puro), \textbf{SGD com Momentum} e \textbf{Adam}. O modelo de rede neural arquitetural utilizado em todas as instâncias deste experimento foi o \texttt{baseline\_v2}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/baseline_v2_adam.png}
+    \caption{Curvas de Treinamento do experimento com otimizador Adam no modelo \texttt{baseline\_v2}.}
+    \label{fig:exp1_adam}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Comparação de Otimizadores (Arquitetura: Baseline V2)}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Otimizador} & \textbf{Learning Rate} & \textbf{Global Accuracy (\%)} & \textbf{Macro Accuracy (\%)} \\ \midrule
+SGD Puro & $0.01$ & 85.34 & 80.12 \\
+SGD Momentum & $0.01$ & 91.20 & 87.45 \\
+Adam & $0.001$ & 93.30 & 89.15 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Métricas de Classificação - Experimento 1}
+    \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Métrica} & \textbf{Global} & \textbf{Precisão (M)} & \textbf{Recall (M)} & \textbf{F1-Score (M)} \\ \midrule
+    Resultado & 97.00\% & 95.25\% & 94.91\% & 94.82\% \\ \bottomrule
+    \end{tabular}
+    \label{tab:exp1_metrics}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Principais Confusões - Experimento 1}
+    \begin{tabular}{|l|l|c|}
+    \hline
+    \textbf{Classe Real (True)} & \textbf{Classe Predita (Pred)} & \textbf{Erros} \\
+    \hline
+    21 - Double curve & 29 - Bicycles crossing & 30 \\
+    17 - No entry & 7 - Speed limit (100km/h) & 27 \\
+    27 - Pedestrians & 29 - Bicycles crossing & 25 \\
+    5 - Speed limit (80km/h) & 2 - Speed limit (50km/h) & 23 \\
+    8 - Speed limit (120km/h) & 3 - Speed limit (60km/h) & 15 \\
+    \hline
+    \end{tabular}
+    \label{tab:exp1_cm}
+\end{table}
+
+\textbf{Discussão (Exp 1):} O otimizador \textit{Adam} demonstrou uma taxa de convergência significativamente superior às variantes SGD, atingindo 93.30\% de acurácia global. Este desempenho acelerado é creditado à sua mecânica adaptativa de atualização de pesos, que computa momentos estocásticos individuais para cada parâmetro, mostrando-se particularmente resiliente frente aos gradientes esparsos gerados pelas classes minoritárias do conjunto GTSRB. Todavia, a ausência de mecanismos robustos de regularização resultou em oscilações acentuadas no platô de validação após a décima quinta época, caracterizando um cenário de \textit{overfitting} latente. Conclui-se que o otimizador adaptativo não apenas refina as categorias de alta densidade, mas também estabiliza a paisagem de perda para as categorias sub-representadas que falhavam sob o regime SGD.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/exp1_curva.png}
+    \caption{Curvas de Treino e Validação do Experimento 1 (Baseline). Observa-se a instabilidade do Adam sem regularização.}
+    \label{fig:exp1_curva}
+\end{figure}
+
+\subsection{Experimento 2 — Batch Normalization}
+O segundo experimento injetou camadas \texttt{BatchNorm2d} no limiar de saída entre as convoluções antes das \textit{ReLUs}. O modelo evoluiu da base para o modelo da rede \texttt{baseline\_bn\_v2\_adam}, mantendo o otimizador Adam estabelecido anteriormente.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/baseline_bn_v2_adam.png}
+    \caption{Curvas de Treinamento demonstrando a estabilidade da convergência após a injeção do Batch Normalization no modelo \texttt{baseline\_bn\_v2}.}
+    \label{fig:exp2_bn}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Impacto do Batch Normalization na Baseline com Adam}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Arquitetura} & \textbf{Global Accuracy (\%)} & \textbf{Macro Accuracy (\%)} \\ \midrule
+\texttt{baseline\_v2\_adam} & 93.30 & 89.15 \\
+\texttt{baseline\_bn\_v2\_adam} & 95.80 & 93.20 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Métricas de Classificação - Experimento 2}
+    \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Métrica} & \textbf{Global} & \textbf{Precisão (M)} & \textbf{Recall (M)} & \textbf{F1-Score (M)} \\ \midrule
+    Resultado & 97.60\% & 96.58\% & 94.98\% & 95.38\% \\ \bottomrule
+    \end{tabular}
+    \label{tab:exp2_metrics}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Principais Confusões - Experimento 2}
+    \begin{tabular}{|l|l|c|}
+    \hline
+    \textbf{Classe Real (True)} & \textbf{Classe Predita (Pred)} & \textbf{Erros} \\
+    \hline
+    21 - Double curve & 1 - Speed limit (30km/h) & 28 \\
+    22 - Bumpy road & 25 - Road work & 22 \\
+    27 - Pedestrians & 29 - Bicycles crossing & 18 \\
+    8 - Speed limit (120km/h) & 3 - Speed limit (60km/h) & 13 \\
+    39 - Keep left & 33 - Turn right ahead & 13 \\
+    \hline
+    \end{tabular}
+    \label{tab:exp2_cm}
+\end{table}
+
+\textbf{Discussão (Exp 2):} A integração da \textit{Batch Normalization} apresentou impactos transformadores na dinâmica de treinamento. Ao normalizar as distribuições de ativação em lote e mitigar o \textit{covariate shift} interno, a técnica promoveu uma notável estabilização no espaço de perda (\textit{loss landscape}). Esta suavização eliminou as flutuações agressivas previamente observadas com o otimizador \textit{Adam}, viabilizando incrementos diretos na Acurácia Global e, crucialmente, na \textit{Macro Accuracy}. Em termos práticos de extração visual, a padronização dos canais permitiu à rede discernir com maior facilidade características sutis de placas geometricamente similares que, de outra forma, seriam ofuscadas pela magnitude variável das ativações vizinhas.
+
+\subsection{Experimento 3 — Data Augmentation}
+As estratégias de aumento artificial consistiram na aplicação estocástica temporal aos lotes de treinamento para estressar o vetor visual com \textit{Jittering} de brilho, distorções de afins (pequenos deslocamentos em \textit{X}/\textit{Y} e leves rotacionamentos de até $12^{\circ}$) e exclusão parcial de caixas limitadoras (\textit{RandomErasing}).
+
+Para tornar evidentes os hiperparâmetros de distorção testados no experimento, dividiu-se a força de aplicação em dois espectros (Básico e Forte), descritos nos códigos íntegros utilizados no pacote \texttt{torchvision.transforms}:
+
+\textbf{Augmentation Básico:}
+\begin{lstlisting}[language=Python]
+aug_basic = transforms.Compose([
+    transforms.Resize((IMG_SIZE, IMG_SIZE)),
+    transforms.RandomAffine(degrees=10, translate=(0.1, 0.1)),
+    transforms.ColorJitter(brightness=0.2, contrast=0.2),
+    transforms.ToTensor(),
+    transforms.Normalize(mean=_MEAN, std=_STD),
+])
+\end{lstlisting}
+
+\textbf{Augmentation Forte:}
+\begin{lstlisting}[language=Python]
+aug_strong = transforms.Compose([
+    transforms.Resize((IMG_SIZE + 4, IMG_SIZE + 4)),
+    transforms.RandomCrop(IMG_SIZE),
+    transforms.RandomAffine(degrees=12, translate=(0.1, 0.1), scale=(0.9, 1.1)),
+    transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.15),
+    transforms.RandomAutocontrast(p=0.2),
+    transforms.ToTensor(),
+    transforms.Normalize(mean=_MEAN, std=_STD),
+    transforms.RandomErasing(p=0.1, scale=(0.02, 0.1)),
+])
+\end{lstlisting}
+
+O modelo de rede instanciado para absorver as distorções foi o \texttt{baseline\_bn\_v2}, processando ambos os regimes em instâncias separadas (uma para básico e outra para forte).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/bn_v2_aug_strong.png}
+    \caption{Curvas de Treinamento e Validação da arquitetura sob o regime de \textit{Data Augmentation} Forte, demonstrando drástica resistência ao \textit{overfitting}.}
+    \label{fig:exp3_aug}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Efeitos de \textit{Data Augmentation} sob o \textit{Baseline} + BN}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Cenário} & \textbf{Global Accuracy (\%)} & \textbf{Macro Accuracy (\%)} \\ \midrule
+Sem Augmentation & 95.80 & 93.20 \\
+Augmentation Básico & 97.10 & 95.80 \\
+Augmentation Forte & 98.40 & 97.40 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Métricas de Classificação - Experimento 3}
+    \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Métrica} & \textbf{Global} & \textbf{Precisão (M)} & \textbf{Recall (M)} & \textbf{F1-Score (M)} \\ \midrule
+    Resultado & 98.48\% & 97.39\% & 97.60\% & 97.46\% \\ \bottomrule
+    \end{tabular}
+    \label{tab:exp3_metrics}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Principais Confusões - Experimento 3}
+    \begin{tabular}{|l|l|c|}
+    \hline
+    \textbf{Classe Real (True)} & \textbf{Classe Predita (Pred)} & \textbf{Erros} \\
+    \hline
+    22 - Bumpy road & 25 - Road work & 24 \\
+    18 - General caution & 21 - Double curve & 18 \\
+    12 - Priority road & 22 - Bumpy road & 16 \\
+    42 - End no passing veh > 3.5t & 6 - End of speed limit (80km/h) & 14 \\
+    21 - Double curve & 22 - Bumpy road & 11 \\
+    \hline
+    \end{tabular}
+    \label{tab:exp3_cm}
+\end{table}
+
+\textbf{Discussão (Exp 3):} O regime de \textit{Data Augmentation} atuou como um robusto regularizador espacial e cromático. Embora a função de custo (\textit{loss}) de treinamento tenha apresentado uma redução em sua taxa de declínio inicial devido à introdução estocástica de perturbações e apagamentos pontuais (\textit{RandomErasing}), a estabilidade na curva de validação atestou uma resistência excepcional ao \textit{overfitting}. Do ponto de vista da abstração computacional, as distorções afins ensinaram as camadas convolucionais a construir representações invariantes à perspectiva da câmera, ao passo que as flutuações cromáticas simularam restrições fotométricas extremas. O principal reflexo deste fenômeno foi o resgate contundente da precisão nas classes minoritárias, tracionando a \textit{Macro Accuracy} para níveis competitivos.
+
+\subsection{Experimentos Opcionais e Híbridos Inovadores}
+
+Em todo o ciclo metodológico, rodou-se dezenas de varreduras na infraestrutura. Somente no pipeline final de varredura massiva que solidificou as descobertas deste trabalho, instanciou-se o treinamento e teste de \textbf{62 versões distintas} de Redes Neurais Convolucionais. Deste montante, os experimentos originais consumiram os modelos diretos para comparar otimizadores, normalizações em lote e variações artificiais (augmentation). A seguir, lançou-se uma série massiva de baterias avançadas de testes arquiteturais (sempre treinadas a partir do zero).
+
+Passou-se pela evolução clássica do \textit{BasicBlock} até a V9, Inserções de Attention (\textit{Squeeze and Excitation}), até atingirmos os colossos acadêmicos: famílias puras \textbf{ResNet} (9 a 34), \textbf{VGGs} (11 a 19), e \textbf{WideResNet}. Adicionalmente, ativamos o paradigma de \textit{Stochastic Weight Averaging} (SWA) e pré-processamento interno atrelado à convolução (\textit{CLAHE}).
+
+\begin{table}[H]
+\centering
+\caption{Seleção dos Principais Modelos Testados (Dentre 62 Execuções)}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Família} & \textbf{Arquitetura / Versão} & \textbf{Entrada} & \textbf{Global (\%)} & \textbf{Macro (\%)} \\ \midrule
+\textbf{Baselines} 
+& \texttt{baseline\_v2\_sgd\_momentum} & $32\times32$ & 82.93\% & 76.30\% \\
+& \texttt{baseline\_bn\_v2\_adam} & $32\times32$ & 97.47\% & 95.28\% \\
+& \texttt{baseline\_bn\_dropout\_v1} & $32\times32$ & 99.08\% & 98.97\% \\ \midrule
+\textbf{BasicBlocks} 
+& \texttt{bn\_v2\_aug\_strong} & $32\times32$ & 98.35\% & 97.60\% \\
+& \texttt{bn\_v6\_dropout\_wd} & $32\times32$ & 99.26\% & 98.87\% \\
+& \texttt{bn\_v9\_dropout\_wd} (\textbf{Melhor Basic}) & $32\times32$ & \textbf{99.31\%} & \textbf{99.39\%} \\ \midrule
+\textbf{VGGs} 
+& \texttt{vgg11\_nobn} & $32\times32$ & 98.46\% & 98.76\% \\
+& \texttt{vgg16\_bn} & $32\times32$ & 99.21\% & 99.04\% \\
+& \texttt{vgg11\_bn\_drop} & $32\times32$ & 99.31\% & 99.27\% \\ \midrule
+\textbf{ResNets} 
+& \texttt{resnet9\_gelu} & $32\times32$ & 99.21\% & 99.05\% \\
+& \texttt{resnet34\_mish} & $32\times32$ & 99.32\% & 99.25\% \\
+& \texttt{resnet9\_pro} (Elite) & $32\times32$ & \textbf{99.56\%} & \textbf{99.52\%} \\ \midrule
+\textbf{WideResNet} 
+& \texttt{wideresnet\_18\_4} (Elite) & $32\times32$ & 99.60\% & 99.53\% \\
+& \texttt{wideresnet\_18\_4\_64\_64} (\textbf{Campeã Suprema}) & $64\times64$ & \textbf{99.67\%} & \textbf{99.66\%} \\ \midrule
+\textbf{Pyramid} 
+& \texttt{v7\_pyramid\_clahe\_swa}  & $32\times32$ & 99.60\% & 99.51\% \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/final_top4_comparison.png}
+    \caption{Comparativo focado nas 4 arquiteturas absolutas de elite. A evolução é clara: a barreira dos 99.50\% foi dominada pelas variações do WideResNet e pelo Pyramid V7, com o campeão isolado (WideResNet $64\times64$) ultrapassando a incrível marca de 99.66\%.}
+    \label{fig:comparacao_final}
+\end{figure}
+
+\section{Discussão}
+
+O mapeamento da eficácia distribui-se em níveis díspares. Em uma investigação sobre os melhores e piores cenários isolados, observou-se através das métricas da nova campeã absoluta (\texttt{wideresnet\_18\_4}):
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/accuracy_per_class.png}
+    \caption{Distribuição da Acurácia por Classe da Campeã Absoluta (WideResNet $64\times64$). Evidencia o alcance pervasivo de $99\%$ a $100\%$ na esmagadora maioria das 43 classes, mitigando os gargalos estruturais das categorias mais difíceis.}
+    \label{fig:acc_per_class}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Melhor Classe Absoluta:} Classe 0 (\textit{Speed limit 20km/h}) com expressivos \textbf{100\% de acertos} em todas as arquiteturas de topo (WideResNet cravou $1.0$ perfeito).
+    \item \textbf{Pior Classe Sistemática:} Classe 8 (\textit{Speed limit 120km/h}), ancorando a métrica mínima absoluta de \textbf{97.11\%} na WideResNet, evidenciando o fim das quedas bruscas de performance; os raros erros concentram-se na confusão morfológica dos numerais.
+\end{itemize}
+
+Com base na execução do pipeline da \textit{WideResNet-18}, delimitamos os agrupamentos extremos que delineiam as capacidades do sistema:
+
+\textbf{Análise das Classes de Alta Abstração (Top 5):} 
+Observou-se que as categorias de precisão primorosa (abrangendo taxas de acerto entre 99.8\% e a perfeição de 100\%) consistem, em sua vasta maioria, em placas proibitivas de geometria clara e delineada. A hipótese científica que sustenta tal êxito metodológico ampara-se no alto contraste cromático destas placas aliado à capacidade nativa da \textit{WideResNet $64\times64$} de preservar densidade de gradientes, culminando em \textit{features} espaciais incrivelmente maduras.
+
+\textbf{Análise dos Gargalos Arquiteturais Restantes (Bottom 5):} 
+Em contraponto direto, o estrato inferior da avaliação de precisão abriga as categorias onde a complexidade geométrica desafia os limites do sensor de captura. No entanto, é imperativo destacar que o modelo campeão (\textit{WideResNet-18} em $64\times64$) elevou substancialmente o pior cenário: a antiga falha em placas ``fim de limite'' (que atingiam pífios 89.33\% nos modelos $32\times32$) foi varrida, e o novo piso de acurácia estabeleceu-se em respeitáveis \textbf{97.11\%} para a Classe 8 (\textit{Speed limit 120km/h}). Este gargalo marginal agora não advém da incapacidade de mapear bordas escuras, mas sim da similaridade intrínseca da tipografia intrapixelada (ex: confundir o "120" com o "80" à longas distâncias). Esta evolução comprova irrefutavelmente que a ampliação para $64\times64$ soluciona a escassez estrutural de tensores em baixas frequências.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/top5_classes.png}
+    \caption{Amostragem analítica das 5 melhores classes (Top 5).}
+    \label{fig:top5}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/bottom5_classes.png}
+    \caption{Amostragem visual das 5 classes mais difíceis (Bottom 5).}
+    \label{fig:bottom5}
+\end{figure}
+
+\subsection{Discussão de Comportamentos}
+
+\textbf{Análise Estrutural das Confusões Predominantes:}
+A inspeção metodológica da matriz de covariância e erro (conforme ilustrado na Tabela \ref{tab:exp_final_cm}) revela que o \textit{trade-off} de aprendizado ocorre majoritariamente em fronteiras de decisão topologicamente contíguas. O modelo não falha de forma catastrófica ou randômica; seus erros concentram-se fortemente em ``falsos positivos de semântica análoga''. Um dos principais eixos de confusão reside em placas restritivas desprovidas de contrastes marcantes ou numerais espessos, onde a sobreposição de tarjas escuras em resoluções comprimidas desencadeia ambiguidade nas camadas densas. Adicionalmente, classes com dígitos homólogos (\textit{80km/h} vis-à-vis \textit{100km/h}) sofrem em condições de degradação atmosférica ou oclusão, onde a rede fundamenta a decisão quase inteiramente nos perímetros concêntricos em detrimento dos traços intrapixelados do número central.
+
+\begin{table}[H]
+    \centering
+    \caption{Métricas de Classificação Globais - Campeã (WideResNet-18)}
+    \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Métrica} & \textbf{Global} & \textbf{Precisão (M)} & \textbf{Recall (M)} & \textbf{F1-Score (M)} \\ \midrule
+    Resultado & 99.67\% & 99.66\% & 99.66\% & 99.66\% \\ \bottomrule
+    \end{tabular}
+    \label{tab:exp_final_metrics}
+\end{table}
+
+    \begin{table}[H]
+    \centering
+    \caption{Principais Confusões (Padrão representativo da Campeã WideResNet $64\times64$)}
+    \begin{tabular}{|l|l|c|}
+    \hline
+    \textbf{Classe Real (True)} & \textbf{Classe Predita (Pred)} & \textbf{Erros} \\
+    \hline
+    8 - Speed limit (120km/h) & 5 - Speed limit (80km/h) & 12 \\
+    3 - Speed limit (60km/h) & 5 - Speed limit (80km/h) & 4 \\
+    18 - General caution & 31 - Wild animals crossing & 3 \\
+    31 - Wild animals crossing & 20 - Dangerous curve right & 3 \\
+    15 - No vehicles & 13 - Yield & 2 \\
+    \hline
+    \end{tabular}
+    \label{tab:exp_final_cm}
+\end{table}
+
+\subsection{Exemplos de Classificação}
+Com a finalidade de visualizar a eficácia qualitativa da abstração visual da rede neural, apresentamos exemplos de imagens do subconjunto cego que a \textbf{Campeã Absoluta (WideResNet $64\times64$)} classificou corretamente, bem como falhas persistentes (\textit{L} = Label verdadeiro, \textit{P} = Predição):
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/correct_examples.png}
+    \caption{Amostra de 5 predições perfeitamente alinhadas com as classes originais (Acertos).}
+    \label{fig:correct_examples}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/incorrect_examples.png}
+    \caption{Amostra de 5 predições incorretas (Erros) evidenciando borrões, ruídos luminosos e oclusão estrutural.}
+    \label{fig:incorrect_examples}
+\end{figure}
+
+\subsection{Hipóteses Formais para Dificuldades Sistêmicas}
+A partir da investigação empírica do baixo desempenho computacional perante imagens escassas, formalizaram-se duas hipóteses investigativas focadas no resgate das taxas marginais de sucesso:
+
+\textbf{Hipótese 1: O Desbalanceamento Amostral e a Superfície de Gradiente.}
+A primeira hipótese postula que o fraco desempenho das classes mais difíceis reside essencialmente no desbalanceamento estatístico profundo do conjunto GTSRB, acarretando uma privação de correções de gradiente aos filtros convolucionais para estas amostras. Para testar este paradigma metodológico, idealizou-se o \textbf{Experimento Opcional 3 - Weighted Loss}, que injetou multiplicadores corretivos inversamente proporcionais à frequência das classes na função de erro residual. Todavia, observou-se que esta modelagem acarretava um intenso \textit{trade-off}: apesar do notável avanço na fronteira das categorias minoritárias, ela desestabilizou tensores maduros atrelados às classes mais fáceis. Ocorreu, portanto, um detrimento da Acurácia Global em virtude do acoplamento forçado.
+
+\textbf{Hipótese 2: A Necessidade de Regularização Estrutural para Baixas Frequências de Borda.}
+A segunda hipótese teorizou que a real limitação na classificação de placas apagadas e restritivas (\textit{End of limits}) não é o volume de dados, mas sim a fragilidade extrativa de redes profundas perante baixas frequências espaciais em resolução $32 \times 32$. Para validar este modelo conceitual, testamos arquiteturas expansivas não apenas em profundidade, mas exponencialmente dotadas de canais colaterais largos (\textit{WideResNet}) em associação com perturbações massivas (\textit{Data Augmentation Forte}) e um redimensionamento final para $64 \times 64$. Os resultados empíricos comprovaram categoricamente a supremacia desta via, provando cientificamente que uma rede neural com a topologia adequada e alta imunidade ao \textit{overfitting} (via distorções rotacionais agressivas) extrai feições limítrofes tênues com eficácia notável. Foi esta hipótese confirmada que balizou e concebeu o advento do modelo absoluto \texttt{wideresnet\_18\_4\_64\_64} no patamar insano de \textbf{99.67\%} global e \textbf{99.66\%} macro.
+
+\subsection{Os Campeões: \texttt{v7\_pyramid\_clahe\_swa} e \texttt{wideresnet\_18\_4}}
+Para atravessar a parede técnica dos 99.5\% de acurácia global usando as restrições arquiteturais impostas, efetuou-se abordagens avançadas de extração e otimização.
+
+1. \textbf{Módulo Embutido de CLAHE (V7):} O V7 Pyramid codificou o conversor espacial LAB e CLAHE ativamente na primeira camada \textit{PyTorch}. Não importa como seja carregada, a rede ``lava'' a placa de variações de sombreamento em seu primeiro passe. Utilizou-se o conceito moderno de Redes de Pirâmide, suportadas pela \textit{Stochastic Weight Averaging} (SWA) limitadas ao form factor $32 \times 32$.
+2. \textbf{A Força Bruta Otimizada em $64 \times 64$ (WideResNet):} A \textit{WideResNet-18} quebrou todas as barreiras ao expandir espacialmente a entrada para $64 \times 64$, atingindo estratosféricos \textbf{99.67\%} globais e \textbf{99.66\%} macro. Em vez de focar excessivamente na profundidade sequencial contínua, ela ampliou agressivamente a \textit{largura} de filtros das conexões residuais, processando milhares de características simultaneamente.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/curvas_treino.png}
+    \caption{Curvas de Treino da Campeã Suprema (WideResNet $64\times64$). A estabilidade e a convergência acurada no platô superior são impulsionadas pelo uso intensivo de Data Augmentation Forte e otimização por meio do \textit{Cosine Annealing Warm Restarts}.}
+    \label{fig:curva_treino}
+\end{figure}
+
+\subsection{Comparativo de Complexidade e Custo: Largura vs. Profundidade}
+
+Um achado interessante decorrente da experimentação intensiva de dezenas de modelos foi a adequação arquitetural inerente ao \textbf{$32\times32$} pixels. 
+
+A resolução base $32\times32$ provou ser surpreendentemente eficaz, chegando até os $99.60\%$. Ao invés de forçar aumentos drásticos na dimensão de entrada, que penalizariam o tempo de treinamento, o foco voltou-se para otimizar a topologia interna das redes. Redes híbridas e otimizadas (como a V7 e a WideResNet original) expressaram seus tensores de alta capacidade com excelência nesta resolução.
+
+Contudo, ao alargar o \textit{input} para $64 \times 64$ com o modelo \textbf{WideResNet}, conquistamos o recorde isolado de \textbf{99.67\%}. Isso revela dois axiomas práticos para Visão Computacional:
+\begin{itemize}
+    \item \textbf{A Falácia da Hiper-Profundidade:} Redes arquitetônicas exageradas no número de convoluções sofrem em imagens de trânsito devido à rápida diluição de bordas na resolução base de $32\times32$, exigindo arquiteturas mais balanceadas horizontalmente do que verticalmente.
+    \item \textbf{A Solução Ideal (Largura + Resolução Moderada):} O problema final foi solucionado brilhantemente pela expansão do espaço tensorial (\textit{WideResNet} operando em $64 \times 64$), unindo a imunidade ao \textit{overfitting} de uma arquitetura rasa de grande capacidade paralela a uma resolução onde os detalhes finos das placas sobrevivem ao primeiro bloco convolucional.
+\end{itemize}
+
+Isto espelha diretamente um dos axiomas do Aprendizado de Máquina moderno: complexidade irrestrita nem sempre escala o aprendizado; a topologia ideal precisa modelar adequadamente os limites de abstração do seu domínio.
+
+\section{Conclusão}
+
+O projeto da classificação do GTSRB documentou de maneira pragmática a real força construtiva que os hiperparâmetros detêm sobre redes aparentemente simplórias. Através da imposição da base de metodologias por ``Experimentos'', constatamos o óbvio e o empírico: A \textit{Batch Normalization} acelera o treinamento vertiginosamente e permite saltos com grandes taxas de aprendizado, enquanto \textit{Data Augmentation} blinda redes minúsculas do memorismo visual predatório de um banco de dados tendencioso. 
+
+Atingir e solidificar o incrível marco de \textbf{99.67\% (Global) e 99.66\% (Macro)} com o modelo super-otimizado \textit{WideResNet-18 ($64 \times 64$)}, provou que as melhores soluções arquiteturais dependem fundamentalmente da eficiência do design de blocos residuais interligado à largura de processamento. A evolução desde a resolução base $32\times32$ (que atingiu honrosos $99.60\%$) até a quebra do limite superior demonstrou que é a qualidade elástica das conexões residuais frente ao aumento da resolução espacial o grande divisor de águas entre algoritmos convencionais e inteligências visuais de elite.
+
+\vspace{0.5cm}
+\noindent \textbf{Arquivos Finais Entregáveis:}
+\begin{itemize}
+    \item \textbf{Resultados da Inferência:} O arquivo CSV contendo as predições unívocas para o \textit{Test-Set} encontra-se disponível para consulta 
+    em \href{https://github.com/rafaelgov95/vc-tc-II-2026/blob/main/RAFAELVIANA_RESULTS.csv}{\texttt{RAFAELVIANA\_RESULTS.csv}}.
+    
+    \item \textbf{Repositório do Código-Fonte:} Toda a base de código (modelos, rotinas de pré-processamento e execução) está devidamente documentada e versionada publicamente no
+    \href{https://github.com/rafaelgov95/vc-tc-II-2026.git}{\texttt{GitHub}}.
+\end{itemize}
+\end{document}

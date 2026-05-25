@@ -1,0 +1,28 @@
+{
+  "best_val_acc": 1.0,
+  "final_train_acc": 0.9878472222222222,
+  "final_val_acc": 0.9998123123123123,
+  "macro_accuracy": 0.9917681009306387,
+  "best_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "End of speed limit (80km/h)",
+    "score": 0.9066666666666666
+  },
+  "epochs_trained": 42,
+  "parameters": {
+    "img_size": 64,
+    "batch_size": 128,
+    "model_name": "N/A",
+    "params_count": "N/A",
+    "lr": 0.001,
+    "optimizer": "adam",
+    "epochs": 40,
+    "weight_decay": 0.0
+  },
+  "exp_name": "vgg16_bn_drop_pro",
+  "global_accuracy": 0.9931116389548693,
+  "time_seconds": 0.0
+}

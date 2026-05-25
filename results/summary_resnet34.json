@@ -1,0 +1,28 @@
+{
+  "best_val_acc": 1.0,
+  "final_train_acc": 0.9912256006006006,
+  "final_val_acc": 0.9986861861861862,
+  "macro_accuracy": 0.9925005403632805,
+  "best_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "Bumpy road",
+    "score": 0.9166666666666666
+  },
+  "epochs_trained": 40,
+  "parameters": {
+    "img_size": 32,
+    "batch_size": 128,
+    "model_name": "resnet",
+    "params_count": 700875,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "epochs": 40,
+    "weight_decay": 0.0
+  },
+  "exp_name": "resnet34",
+  "global_accuracy": 0.9936658749010293,
+  "time_seconds": 0.0
+}

@@ -1,0 +1,27 @@
+{
+  "exp_name": "auto_baseline_v1",
+  "global_accuracy": 0.9760095011876485,
+  "macro_accuracy": 0.9647912494388732,
+  "best_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "Pedestrians",
+    "score": 0.5
+  },
+  "time_seconds": 392.3106298446655,
+  "parameters": {
+    "model_name": "baseline_v1",
+    "params_count": 301803,
+    "img_size": 32,
+    "batch_size": 128,
+    "epochs": 1000,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "weight_decay": 0.0001,
+    "scheduler": "cosine_warm",
+    "label_smoothing": 0.1,
+    "patience": 15
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "exp_name": "elite_v8_pyramid_attention_64",
+  "global_accuracy": 0.9908155186064925,
+  "macro_accuracy": 0.9877460685215992,
+  "best_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "Bumpy road",
+    "score": 0.875
+  },
+  "time_seconds": 519.0464296340942,
+  "parameters": {
+    "model_name": "v8_pyramid_attention",
+    "params_count": 5960779,
+    "img_size": 64,
+    "batch_size": 128,
+    "epochs": 1000,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "weight_decay": 0.0001,
+    "scheduler": "cosine_warm",
+    "label_smoothing": 0.1,
+    "patience": 15
+  }
+}

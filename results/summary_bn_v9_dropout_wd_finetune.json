@@ -1,0 +1,28 @@
+{
+  "best_val_acc": 1.0,
+  "final_train_acc": 0.9984984984984985,
+  "final_val_acc": 1.0,
+  "macro_accuracy": 0.9889503434063596,
+  "best_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "End no passing veh > 3.5t",
+    "score": 0.8
+  },
+  "epochs_trained": 40,
+  "parameters": {
+    "img_size": 32,
+    "batch_size": 128,
+    "model_name": "N/A",
+    "params_count": "N/A",
+    "lr": 0.001,
+    "optimizer": "adam",
+    "epochs": 150,
+    "weight_decay": 0.0001
+  },
+  "exp_name": "bn_v9_dropout_wd_finetune",
+  "global_accuracy": 0.9927949326999208,
+  "time_seconds": 0.0
+}

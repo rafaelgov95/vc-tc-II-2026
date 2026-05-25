@@ -1,0 +1,29 @@
+{
+  "exp_name": "resnet18_pro",
+  "global_accuracy": 0.9928741092636579,
+  "macro_accuracy": 0.9896666236901323,
+  "best_class": [
+    0,
+    "Speed limit (20km/h)",
+    1.0
+  ],
+  "worst_class": [
+    22,
+    "Bumpy road",
+    0.825
+  ],
+  "time_seconds": 425.47958040237427,
+  "parameters": {
+    "model_name": "resnet18",
+    "params_count": 11190891,
+    "img_size": 64,
+    "batch_size": 128,
+    "epochs": 1000,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "weight_decay": 0.0001,
+    "scheduler": "cosine_warm",
+    "label_smoothing": 0.1,
+    "patience": 15
+  }
+}

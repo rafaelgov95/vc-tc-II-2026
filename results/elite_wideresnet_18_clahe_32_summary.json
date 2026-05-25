@@ -1,0 +1,19 @@
+{
+  "experiment": "elite_wideresnet_18_clahe_32",
+  "best_val_acc": 0.9996246246246246,
+  "final_train_acc": 0.9961993243243243,
+  "final_val_acc": 0.9983108108108109,
+  "test_accuracy": 0.9884402216943785,
+  "macro_accuracy": 0.9828746523296575,
+  "best_class": [
+    0,
+    "Speed limit (20km/h)",
+    1.0
+  ],
+  "worst_class": [
+    22,
+    "Bumpy road",
+    0.8666666666666667
+  ],
+  "epochs_trained": 25
+}

@@ -1,0 +1,28 @@
+{
+  "best_val_acc": 0.9988738738738738,
+  "final_train_acc": 0.9958708708708709,
+  "final_val_acc": 0.9988738738738738,
+  "macro_accuracy": 0.9734376346512342,
+  "best_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "Bumpy road",
+    "score": 0.8416666666666667
+  },
+  "epochs_trained": 69,
+  "parameters": {
+    "img_size": 32,
+    "batch_size": 128,
+    "model_name": "baseline",
+    "params_count": 301803,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "epochs": 40,
+    "weight_decay": 0.0
+  },
+  "exp_name": "baseline",
+  "global_accuracy": 0.9783847980997624,
+  "time_seconds": 0.0
+}

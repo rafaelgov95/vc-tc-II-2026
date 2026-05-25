@@ -1,0 +1,28 @@
+{
+  "best_val_acc": 1.0,
+  "final_train_acc": 0.8680393588435542,
+  "final_val_acc": 0.9998123123123123,
+  "macro_accuracy": 0.99509953003406,
+  "best_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "End of speed limit (80km/h)",
+    "score": 0.9066666666666666
+  },
+  "epochs_trained": 80,
+  "parameters": {
+    "img_size": 64,
+    "batch_size": 512,
+    "model_name": "v7_pyramid_clahe",
+    "params_count": 5961073,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "epochs": 40,
+    "weight_decay": 0.0
+  },
+  "exp_name": "v7_pyramid_clahe_swa",
+  "global_accuracy": 0.9960411718131433,
+  "time_seconds": 0.0
+}

@@ -1,0 +1,28 @@
+{
+  "best_val_acc": 1.0,
+  "final_train_acc": 0.9935247747747747,
+  "final_val_acc": 0.9973723723723724,
+  "macro_accuracy": 0.9952977605381549,
+  "best_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "End of speed limit (80km/h)",
+    "score": 0.8933333333333333
+  },
+  "epochs_trained": 41,
+  "parameters": {
+    "img_size": 32,
+    "batch_size": 128,
+    "model_name": "resnet",
+    "params_count": 700875,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "epochs": 40,
+    "weight_decay": 0.0
+  },
+  "exp_name": "wideresnet_18_4",
+  "global_accuracy": 0.9960411718131433,
+  "time_seconds": 0.0
+}

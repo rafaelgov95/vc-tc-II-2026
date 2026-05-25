@@ -1,0 +1,19 @@
+{
+  "experiment": "elite_v8_pyramid_attention_32",
+  "best_val_acc": 1.0,
+  "final_train_acc": 0.9913663663663663,
+  "final_val_acc": 0.9928678678678678,
+  "test_accuracy": 0.9868566904196358,
+  "macro_accuracy": 0.9773934572524056,
+  "best_class": [
+    0,
+    "Speed limit (20km/h)",
+    1.0
+  ],
+  "worst_class": [
+    42,
+    "End no passing veh > 3.5t",
+    0.7111111111111111
+  ],
+  "epochs_trained": 41
+}

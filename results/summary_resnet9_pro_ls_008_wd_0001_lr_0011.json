@@ -1,0 +1,27 @@
+{
+  "exp_name": "resnet9_pro_ls_008_wd_0001_lr_0011",
+  "global_accuracy": 0.9950118764845606,
+  "macro_accuracy": 0.9941229968772941,
+  "best_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "Beware of ice/snow",
+    "score": 0.94
+  },
+  "time_seconds": 438.7559440135956,
+  "parameters": {
+    "model_name": "resnet9",
+    "params_count": "N/A",
+    "img_size": 64,
+    "batch_size": 128,
+    "epochs": 1000,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "weight_decay": 0.0001,
+    "scheduler": "cosine_warm",
+    "label_smoothing": 0.08,
+    "patience": 15
+  }
+}

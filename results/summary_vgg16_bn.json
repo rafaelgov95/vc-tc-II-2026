@@ -1,0 +1,28 @@
+{
+  "best_val_acc": 0.9998123123123123,
+  "final_train_acc": 0.992774024024024,
+  "final_val_acc": 0.9973723723723724,
+  "macro_accuracy": 0.9903643987177859,
+  "best_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "Double curve",
+    "score": 0.9222222222222223
+  },
+  "epochs_trained": 40,
+  "parameters": {
+    "img_size": 32,
+    "batch_size": 128,
+    "model_name": "N/A",
+    "params_count": "N/A",
+    "lr": 0.001,
+    "optimizer": "adam",
+    "epochs": 40,
+    "weight_decay": 0.0
+  },
+  "exp_name": "vgg16_bn",
+  "global_accuracy": 0.9920823436262867,
+  "time_seconds": 0.0
+}

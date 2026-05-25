@@ -1,0 +1,19 @@
+{
+  "experiment": "resnet18_pro",
+  "best_val_acc": 0.9998123123123123,
+  "final_train_acc": 0.9961524024024024,
+  "final_val_acc": 0.9998123123123123,
+  "test_accuracy": 0.9928741092636579,
+  "macro_accuracy": 0.9896666236901323,
+  "best_class": [
+    0,
+    "Speed limit (20km/h)",
+    1.0
+  ],
+  "worst_class": [
+    22,
+    "Bumpy road",
+    0.825
+  ],
+  "epochs_trained": 25
+}

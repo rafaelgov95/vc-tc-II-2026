@@ -1,0 +1,27 @@
+{
+  "exp_name": "elite_wideresnet_18_clahe_32",
+  "global_accuracy": 0.9884402216943785,
+  "macro_accuracy": 0.9828746523296575,
+  "best_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "Bumpy road",
+    "score": 0.8666666666666667
+  },
+  "time_seconds": 313.302451133728,
+  "parameters": {
+    "model_name": "wideresnet_18_clahe",
+    "params_count": 178653483,
+    "img_size": 32,
+    "batch_size": 128,
+    "epochs": 1000,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "weight_decay": 0.0001,
+    "scheduler": "cosine_warm",
+    "label_smoothing": 0.1,
+    "patience": 15
+  }
+}

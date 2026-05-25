@@ -1,0 +1,28 @@
+{
+  "best_val_acc": 0.9996246246246246,
+  "final_train_acc": 1.0,
+  "final_val_acc": 0.9994369369369369,
+  "macro_accuracy": 0.9528380977334465,
+  "best_class": {
+    "name": "No passing",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "Double curve",
+    "score": 0.6666666666666666
+  },
+  "epochs_trained": 25,
+  "parameters": {
+    "img_size": 32,
+    "batch_size": 128,
+    "model_name": "baseline",
+    "params_count": 301803,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "epochs": 40,
+    "weight_decay": 0.0
+  },
+  "exp_name": "baseline_bn_v2_adam",
+  "global_accuracy": 0.9747426761678543,
+  "time_seconds": 0.0
+}

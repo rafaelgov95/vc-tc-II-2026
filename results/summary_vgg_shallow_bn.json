@@ -1,0 +1,28 @@
+{
+  "best_val_acc": 0.9998123123123123,
+  "final_train_acc": 0.9931963213213213,
+  "final_val_acc": 0.9998123123123123,
+  "macro_accuracy": 0.9679886222267416,
+  "best_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "Pedestrians",
+    "score": 0.6166666666666667
+  },
+  "epochs_trained": 62,
+  "parameters": {
+    "img_size": 32,
+    "batch_size": 128,
+    "model_name": "N/A",
+    "params_count": "N/A",
+    "lr": 0.001,
+    "optimizer": "adam",
+    "epochs": 40,
+    "weight_decay": 0.0
+  },
+  "exp_name": "vgg_shallow_bn",
+  "global_accuracy": 0.9808392715756136,
+  "time_seconds": 0.0
+}

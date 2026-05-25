@@ -1,0 +1,27 @@
+{
+  "exp_name": "elite_wideresnet_18_clahe_64",
+  "global_accuracy": 0.9894695170229612,
+  "macro_accuracy": 0.9851166846672407,
+  "best_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 1.0
+  },
+  "worst_class": {
+    "name": "End of speed limit (80km/h)",
+    "score": 0.7733333333333333
+  },
+  "time_seconds": 1277.0788941383362,
+  "parameters": {
+    "model_name": "wideresnet_18_clahe",
+    "params_count": 178653483,
+    "img_size": 64,
+    "batch_size": 128,
+    "epochs": 1000,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "weight_decay": 0.0001,
+    "scheduler": "cosine_warm",
+    "label_smoothing": 0.1,
+    "patience": 15
+  }
+}

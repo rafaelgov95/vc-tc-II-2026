@@ -1,0 +1,19 @@
+{
+  "experiment": "heavy_resnet_aug",
+  "best_val_acc": 0.9037162162162162,
+  "final_train_acc": 0.5779842342342343,
+  "final_val_acc": 0.5080705705705706,
+  "test_accuracy": 0.8089469517022961,
+  "macro_accuracy": 0.7281142019797227,
+  "best_class": [
+    40,
+    "Roundabout mandatory",
+    1.0
+  ],
+  "worst_class": [
+    0,
+    "Speed limit (20km/h)",
+    0.0
+  ],
+  "epochs_trained": 45
+}

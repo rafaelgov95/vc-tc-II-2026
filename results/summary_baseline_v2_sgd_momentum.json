@@ -1,0 +1,28 @@
+{
+  "best_val_acc": 0.9951201201201201,
+  "final_train_acc": 1.0,
+  "final_val_acc": 0.9945570570570571,
+  "macro_accuracy": 0.7629748875623495,
+  "best_class": {
+    "name": "Dangerous curve left",
+    "score": 0.9833333333333333
+  },
+  "worst_class": {
+    "name": "Speed limit (20km/h)",
+    "score": 0.23333333333333334
+  },
+  "epochs_trained": 103,
+  "parameters": {
+    "img_size": 32,
+    "batch_size": 128,
+    "model_name": "baseline",
+    "params_count": 301803,
+    "lr": 0.01,
+    "optimizer": "sgd",
+    "epochs": 40,
+    "weight_decay": 0.0
+  },
+  "exp_name": "baseline_v2_sgd_momentum",
+  "global_accuracy": 0.8292953285827395,
+  "time_seconds": 0.0
+}

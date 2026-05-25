@@ -1,0 +1,19 @@
+{
+  "experiment": "baseline_bn_large_batch",
+  "best_val_acc": 0.9923048048048048,
+  "final_train_acc": 0.9984984984984985,
+  "final_val_acc": 0.9923048048048048,
+  "test_accuracy": 0.8513064133016627,
+  "macro_accuracy": 0.7849416202267568,
+  "best_class": [
+    10,
+    "No passing veh > 3.5t",
+    0.996969696969697
+  ],
+  "worst_class": [
+    30,
+    "Beware of ice/snow",
+    0.35333333333333333
+  ],
+  "epochs_trained": 344
+}

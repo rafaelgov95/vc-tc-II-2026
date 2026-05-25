@@ -1,0 +1,19 @@
+{
+  "experiment": "wideresnet_18_4_128_128_2",
+  "best_val_acc": 0.9998123123123123,
+  "final_train_acc": 0.9968093093093093,
+  "final_val_acc": 0.9998123123123123,
+  "test_accuracy": 0.9922406967537609,
+  "macro_accuracy": 0.9929108911255018,
+  "best_class": [
+    0,
+    "Speed limit (20km/h)",
+    1.0
+  ],
+  "worst_class": [
+    30,
+    "Beware of ice/snow",
+    0.9466666666666667
+  ],
+  "epochs_trained": 25
+}

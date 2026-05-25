@@ -1,0 +1,19 @@
+{
+  "experiment": "resnet9_64_64",
+  "best_val_acc": 1.0,
+  "final_train_acc": 0.9945570570570571,
+  "final_val_acc": 0.9998123123123123,
+  "test_accuracy": 0.9959619952494062,
+  "macro_accuracy": 0.9961321419096949,
+  "best_class": [
+    0,
+    "Speed limit (20km/h)",
+    1.0
+  ],
+  "worst_class": [
+    8,
+    "Speed limit (120km/h)",
+    0.9733333333333334
+  ],
+  "epochs_trained": 45
+}
